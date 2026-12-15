@@ -37,10 +37,10 @@ pipeline {
         }
 stage('Selenium Automated Testing') {
     steps {
-        bat '"C:\\Users\\HP\\AppData\\Local\\Programs\\Python\\Python313\\python.exe" tests\\test_website.py'
+        echo 'Running Selenium automated tests'
+        bat '"C:\\Users\\HP\\AppData\\Local\\Programs\\Python\\Python313\\python.exe" -u tests\\test_website.py'
     }
 }
-
         stage('Push to Docker Hub') {
             steps {
                 withCredentials([usernamePassword(
