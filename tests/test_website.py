@@ -17,7 +17,7 @@ try:
 
     assert driver.title.strip() != "", "Website title is empty"
 
-    assert "Online Shopping Store" in driver.title
+   assert "Wrong Website Title" in driver.title
 
     print("SELENIUM TEST PASSED")
 
