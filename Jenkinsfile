@@ -13,6 +13,7 @@ pipeline {
         stage('Build Docker Image') {
             steps {
                 echo 'Building Docker image'
+
                 bat 'docker build -t ecommerce-app:%BUILD_NUMBER% -t ecommerce-app:latest .'
             }
         }
@@ -32,6 +33,31 @@ pipeline {
                 echo 'Testing E-Commerce Website'
 
                 bat 'powershell -NoProfile -Command "Invoke-WebRequest http://localhost:8081 -UseBasicParsing | Select-Object -ExpandProperty StatusCode"'
+            }
+        }
+
+        stage('Push to Docker Hub') {
+            steps {
+                withCredentials([usernamePassword(
+                    credentialsId: 'dockerhub-creds',
+                    usernameVariable: 'DOCKERHUB_USER',
+                    passwordVariable: 'DOCKERHUB_PASS'
+                )]) {
+
+                    bat '''
+                    powershell -NoProfile -Command "$env:DOCKERHUB_PASS | docker login --username $env:DOCKERHUB_USER --password-stdin"
+
+                    docker tag ecommerce-app:%BUILD_NUMBER% nandisha789/ecommerce-app:%BUILD_NUMBER%
+
+                    docker tag ecommerce-app:latest nandisha789/ecommerce-app:latest
+
+                    docker push nandisha789/ecommerce-app:%BUILD_NUMBER%
+
+                    docker push nandisha789/ecommerce-app:latest
+
+                    docker logout
+                    '''
+                }
             }
         }
     }
