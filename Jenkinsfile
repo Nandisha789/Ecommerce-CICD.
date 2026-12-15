@@ -35,6 +35,11 @@ pipeline {
                 bat 'powershell -NoProfile -Command "Invoke-WebRequest http://localhost:8081 -UseBasicParsing | Select-Object -ExpandProperty StatusCode"'
             }
         }
+stage('Selenium Automated Testing') {
+    steps {
+        bat '"C:\\Users\\HP\\AppData\\Local\\Programs\\Python\\Python313\\python.exe" tests\\test_website.py'
+    }
+}
 
         stage('Push to Docker Hub') {
             steps {
